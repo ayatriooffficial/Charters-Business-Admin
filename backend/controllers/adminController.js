@@ -1393,3 +1393,64 @@ exports.updateApplicationStatus = async (req, res, next) => {
     next(error);
   }
 };
+
+exports.getBlogs = async (req, res, next) => {
+  try {
+    const payload = await chartersAdminService.getBlogs(getServiceActor(req), req.query || {});
+    res.status(200).json({
+      success: true,
+      blogs: payload.blogs || [],
+      pagination: payload.pagination || null,
+      source: 'charters',
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+exports.updateBlogStatus = async (req, res, next) => {
+  try {
+    const { status } = req.body || {};
+    if (!status) {
+      return res.status(400).json({
+        success: false,
+        message: 'status is required',
+      });
+    }
+    const blog = await chartersAdminService.updateBlogStatus(
+      getServiceActor(req),
+      req.params.id,
+      status
+    );
+    await writeAuditLog({
+      req,
+      actionType: 'BLOG_STATUS_UPDATE',
+      action: 'blog.status.updated',
+      after: { blogId: req.params.id, status },
+    });
+    res.status(200).json({
+      success: true,
+      blog,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+exports.manuallyGenerateBlog = async (req, res, next) => {
+  try {
+    const blog = await chartersAdminService.manuallyGenerateBlog(getServiceActor(req));
+    await writeAuditLog({
+      req,
+      actionType: 'BLOG_GENERATE',
+      action: 'blog.generated',
+      after: { blogId: blog?._id || null },
+    });
+    res.status(201).json({
+      success: true,
+      blog,
+    });
+  } catch (error) {
+    next(error);
+  }
+};

@@ -22,6 +22,9 @@ const {
   getApplicationsForInternship,
   getApplications,
   updateApplicationStatus,
+  getBlogs,
+  updateBlogStatus,
+  manuallyGenerateBlog,
 } = require('../controllers/adminController');
 
 const {
@@ -57,5 +60,9 @@ router.get('/internships/:id/applications', getApplicationsForInternship);
 router.get('/applications', getApplications);
 router.patch('/applications/:id/status', updateApplicationStatus);
 router.put('/applications/:id/status', updateApplicationStatus);
+
+router.get('/blogs', getBlogs);
+router.patch('/blogs/:id/status', updateBlogStatus);
+router.post('/blogs/generate', manuallyGenerateBlog);
 
 module.exports = router;

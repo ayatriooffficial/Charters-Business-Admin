@@ -922,6 +922,40 @@ const chartersAdminService = {
       throw toServiceError(error, 'Failed to update application status in Charters');
     }
   },
+
+  async getBlogs(actorContext, params = {}) {
+    try {
+      const client = createClient(actorContext);
+      const response = await requestWithRetry(client, 'get', '/api/internal/admin/blogs', { params });
+      return extractPayload(response) || {};
+    } catch (error) {
+      throw toServiceError(error, 'Failed to fetch blogs from Charters');
+    }
+  },
+
+  async updateBlogStatus(actorContext, id, status) {
+    try {
+      const client = createClient(actorContext);
+      const response = await requestWithRetry(client, 'patch', `/api/internal/admin/blogs/${id}/status`, {
+        data: { status },
+      });
+      return extractPayload(response);
+    } catch (error) {
+      throw toServiceError(error, 'Failed to update blog status in Charters');
+    }
+  },
+
+  async manuallyGenerateBlog(actorContext) {
+    try {
+      const client = createClient(actorContext);
+      const response = await requestWithRetry(client, 'post', '/api/internal/admin/blogs/generate', {
+        data: {},
+      });
+      return extractPayload(response);
+    } catch (error) {
+      throw toServiceError(error, 'Failed to trigger blog generation in Charters');
+    }
+  },
 };
 
 module.exports = chartersAdminService;

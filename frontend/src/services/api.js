@@ -386,5 +386,29 @@ export const recruitmentAdminService = {
       () => api.put(`/applications/${applicationId}/status`, { status })
     ],
     'Update application status endpoint is not available on this backend.'
+  ),
+
+  getBlogs: async (params = {}) => {
+    const response = await requestWithFallback(
+      [
+        () => api.get('/admin/blogs', { params }),
+      ],
+      'Blogs endpoint is not available on this backend.'
+    );
+    return toArray(getCollectionFromResponse(response, ['blogs', 'data']));
+  },
+
+  updateBlogStatus: (id, status) => requestWithFallback(
+    [
+      () => api.patch(`/admin/blogs/${id}/status`, { status }),
+    ],
+    'Update blog status endpoint is not available on this backend.'
+  ),
+
+  manuallyGenerateBlog: () => requestWithFallback(
+    [
+      () => api.post('/admin/blogs/generate'),
+    ],
+    'Generate blog endpoint is not available on this backend.'
   )
 };

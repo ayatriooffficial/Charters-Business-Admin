@@ -20,6 +20,7 @@ import AdminInternshipsPage from './pages/admin/AdminInternshipsPage';
 import AdminJobFormPage from './pages/admin/AdminJobFormPage';
 import AdminInternshipFormPage from './pages/admin/AdminInternshipFormPage';
 import AdminApplicationsPage from './pages/admin/AdminApplicationsPage';
+import AdminBlogsPage from './pages/admin/AdminBlogsPage';
 
 // Additionals
 import ApplicationStatusPage from './pages/ApplicationStatusPage';
@@ -279,6 +280,14 @@ function AppRoutes() {
         element={
           <AdminRoute>
             <AdminApplicationsPage type="internships" />
+          </AdminRoute>
+        }
+      />
+      <Route
+        path="/admin/blogs"
+        element={
+          <AdminRoute>
+            <AdminBlogsPage />
           </AdminRoute>
         }
       />

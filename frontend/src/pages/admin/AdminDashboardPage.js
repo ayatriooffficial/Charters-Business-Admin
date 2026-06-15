@@ -6,7 +6,8 @@ import {
   RiBriefcaseLine,
   RiBookOpenLine,
   RiSettings3Line,
-  RiArrowRightLine
+  RiArrowRightLine,
+  RiFileList3Line
 } from 'react-icons/ri';
 
 const ITEMS = [
@@ -21,6 +22,12 @@ const ITEMS = [
     description: 'Manage internship opportunities and incoming applications.',
     to: '/admin/internships',
     icon: RiBookOpenLine
+  },
+  {
+    title: 'Blogs',
+    description: 'Review, approve, and trigger generation of editorial blogs.',
+    to: '/admin/blogs',
+    icon: RiFileList3Line
   },
   {
     title: 'Users & Permissions',
